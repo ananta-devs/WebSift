@@ -1,0 +1,39 @@
+# WebSift Production Reverse Proxy Configuration
+:80 {
+    log {
+        output stdout
+        format console
+    }
+
+    # Disable proxy buffering for real-time Server-Sent Events (SSE)
+    @sse path /api/v1/jobs/*/events /api/v1/jobs/*/progress
+    handle @sse {
+        reverse_proxy backend:8000 {
+            flush_interval -1
+            header_up X-Real-IP {remote_host}
+            transport http {
+                response_header_timeout 60s
+            }
+        }
+    }
+
+    # Route all API requests to FastAPI backend
+    handle /api/* {
+        reverse_proxy backend:8000 {
+            header_up X-Real-IP {remote_host}
+            transport http {
+                response_header_timeout 60s
+            }
+        }
+    }
+
+    # Route backend health check
+    handle /health {
+        reverse_proxy backend:8000
+    }
+
+    # Route all frontend requests to Next.js
+    handle {
+        reverse_proxy frontend:3000
+    }
+}

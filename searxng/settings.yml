@@ -1,0 +1,22 @@
+# WebSift SearXNG In-House Configuration
+use_default_settings: true
+
+general:
+  debug: false
+  instance_name: "WebSift Search"
+
+server:
+  secret_key: "websift-in-house-searxng-secret-key-production-ready"
+  limiter: false
+  image_proxy: false
+
+redis:
+  url: redis://valkey:6379/0
+
+search:
+  safe_search: 1
+  autocomplete: ""
+  default_lang: ""
+  formats:
+    - html
+    - json

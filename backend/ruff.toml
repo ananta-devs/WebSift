@@ -1,0 +1,12 @@
+line-length = 120
+target-version = "py313"
+
+[lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = [
+    "E501",  # Line too long
+    "B008",  # Depends in argument defaults (standard FastAPI pattern)
+]
+
+[lint.isort]
+combine-as-imports = true

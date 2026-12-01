@@ -1,0 +1,379 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0B1220;
+  --background-end: #070D18;
+  --foreground: #F1F5F9;
+  --surface: #111B2E;
+  --surface-elevated: #18243A;
+  --border: #263449;
+  --primary: #60A5FA;
+  --primary-hover: #3B82F6;
+  --accent: #2DD4BF;
+  --text-main: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+}
+
+.light {
+  --background: #F8FAFC;
+  --background-end: #F8FAFC;
+  --foreground: #0F172A;
+  --surface: #FFFFFF;
+  --surface-elevated: #F1F5F9;
+  --border: #E2E8F0;
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --accent: #0D9488;
+  --text-main: #0F172A;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+}
+
+body {
+  color: var(--foreground);
+  background-color: #0B1220;
+  background-image: 
+    radial-gradient(1200px 700px at 50% -120px, rgba(59, 130, 246, 0.08), transparent 70%),
+    linear-gradient(to bottom, #0B1220, #070D18);
+  background-attachment: fixed;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.light body {
+  background-color: #F8FAFC !important;
+  background-image: 
+    radial-gradient(1200px 700px at 50% -120px, rgba(37, 99, 235, 0.04), transparent 70%) !important;
+  color: #0F172A !important;
+}
+
+/* ========================================================================= */
+/* Light Theme Component Overrides & Contrast Normalization                  */
+/* ========================================================================= */
+
+/* Surface & Background tokens */
+.light .bg-\[\#0B1220\],
+.light [class*="bg-\[\#0B1220\]"] {
+  background-color: #F8FAFC !important;
+}
+
+.light .bg-\[\#111B2E\],
+.light [class*="bg-\[\#111B2E\]"] {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Remove box shadow from buttons and tabs that use bg-[#111B2E] */
+.light button.bg-\[\#111B2E\],
+.light button[class*="bg-\[\#111B2E\]"],
+.light .border-b-2[class*="bg-\[\#111B2E\]"],
+.light div.border-b button {
+  box-shadow: none !important;
+}
+
+.light .bg-\[\#18243A\],
+.light [class*="bg-\[\#18243A\]"]:not([class*="/"]) {
+  background-color: #F1F5F9 !important;
+}
+
+.light [class*="bg-\[\#18243A\]\/"]:not(:hover) {
+  background-color: #F8FAFC !important;
+}
+
+/* Elevated collapsible filters panel in light mode */
+.light [class*="bg-\[\#18243A\]\/80"] {
+  background-color: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+}
+
+/* Border tokens */
+.light .border-\[\#263449\],
+.light [class*="border-\[\#263449\]"] {
+  border-color: #E2E8F0 !important;
+}
+
+.light .divide-\[\#263449\] > * + * {
+  border-color: #E2E8F0 !important;
+}
+
+/* Button & Interactive Hover states */
+.light .hover\:bg-\[\#111B2E\]:hover,
+.light [class*="hover\:bg-\[\#111B2E\]"]:hover,
+.light [class*="hover\:bg-\[\#111B2E\]\/"]:hover,
+.light .hover\:bg-\[\#18243A\]:hover,
+.light .hover\:bg-\[\#263449\]:hover,
+.light [class*="hover\:bg-\[\#18243A\]"]:hover,
+.light [class*="hover\:bg-\[\#263449\]"]:hover,
+.light [class*="hover\:bg-\[\#18243A\]\/"]:hover {
+  background-color: #E2E8F0 !important;
+}
+
+.light button.border-transparent:hover {
+  background-color: #F1F5F9 !important;
+}
+
+.light .hover\:text-white:hover:not(.bg-blue-600):not(.bg-blue-500):not(.bg-rose-600):not(.bg-teal-600):not(.bg-emerald-600) {
+  color: #0F172A !important;
+}
+
+.light .hover\:text-slate-200:hover,
+.light .hover\:text-slate-100:hover {
+  color: #0F172A !important;
+}
+
+/* Floating overlay buttons on image thumbnails */
+.light .group-hover\:opacity-100 button[class*="bg-\[\#18243A\]"],
+.light .group-hover\:opacity-100 a[class*="bg-\[\#18243A\]"] {
+  background-color: rgba(15, 23, 42, 0.85) !important;
+  color: #FFFFFF !important;
+}
+
+/* Solid Buttons & Badges: retain crisp white text in Light Mode */
+.light .bg-blue-600,
+.light .bg-blue-600 *,
+.light .bg-blue-500,
+.light .bg-blue-500 *,
+.light .bg-rose-600,
+.light .bg-rose-600 *,
+.light .bg-teal-600,
+.light .bg-teal-600 *,
+.light .bg-emerald-600,
+.light .bg-emerald-600 * {
+  color: #FFFFFF !important;
+}
+
+.light .hover\:bg-blue-500:hover,
+.light .hover\:bg-blue-500:hover *,
+.light .hover\:bg-rose-500:hover,
+.light .hover\:bg-rose-500:hover * {
+  color: #FFFFFF !important;
+}
+
+/* Text & Typography: invert dark mode headings to dark text in Light Mode */
+.light .text-white:not(.bg-blue-600):not(.bg-blue-500):not(.bg-rose-600):not(.bg-teal-600):not(.bg-emerald-600) {
+  color: #0F172A !important;
+}
+
+.light .text-slate-100 {
+  color: #0F172A !important;
+}
+
+.light .text-slate-200,
+.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+.light .text-slate-500 {
+  color: #64748B !important;
+}
+
+/* Accent & Indicator text: map to high-contrast light theme tokens (WCAG AA compliant) */
+.light .text-blue-300,
+.light .text-blue-400 {
+  color: #2563EB !important;
+}
+
+.light .text-teal-300,
+.light .text-teal-400 {
+  color: #0F766E !important;
+}
+
+.light .text-emerald-400 {
+  color: #059669 !important;
+}
+
+.light .text-amber-400 {
+  color: #B45309 !important;
+}
+
+.light .text-amber-200,
+.light [class*="text-amber-200"] {
+  color: #92400E !important;
+}
+
+.light .text-indigo-400 {
+  color: #4F46E5 !important;
+}
+
+.light .text-purple-400 {
+  color: #7C3AED !important;
+}
+
+.light .text-pink-400 {
+  color: #DB2777 !important;
+}
+
+.light .text-rose-400 {
+  color: #E11D48 !important;
+}
+
+.light .text-rose-200,
+.light [class*="text-rose-200"] {
+  color: #9F1239 !important;
+}
+
+.light .text-rose-300 {
+  color: #BE123C !important;
+}
+
+/* Translucent indicator badges in light mode */
+.light [class*="bg-blue-500\/10"] .text-white,
+.light [class*="bg-blue-500\/20"] .text-white,
+.light [class*="bg-teal-500\/10"] .text-white,
+.light [class*="bg-rose-500\/10"] .text-white {
+  color: #0F172A !important;
+}
+
+/* Form inputs & dropdowns */
+.light input,
+.light select,
+.light textarea {
+  color: #0F172A !important;
+}
+
+.light input.bg-transparent,
+.light input.bg-\[\#111B2E\],
+.light input.bg-\[\#18243A\],
+.light select.bg-\[\#111B2E\],
+.light select.bg-\[\#18243A\] {
+  color: #0F172A !important;
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #64748B !important;
+}
+
+/* Options dropdown styling */
+select option {
+  background-color: #111B2E;
+  color: #F1F5F9;
+}
+
+.light select option {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+
+/* Table Header Normalization in Light Mode */
+.light thead {
+  background-color: #F1F5F9 !important;
+  border-color: #E2E8F0 !important;
+}
+
+.light thead th {
+  color: #0F172A !important;
+  font-weight: 600 !important;
+}
+
+/* Terminal & Pipeline Execution Stream in Light Mode */
+.light div[class*="font-mono"][class*="bg-\[\#0B1220\]"] {
+  background-color: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+}
+
+.light div[class*="font-mono"][class*="bg-\[\#0B1220\]"] .text-slate-300 {
+  color: #0F172A !important;
+}
+
+.light div[class*="font-mono"][class*="bg-\[\#0B1220\]"] .text-slate-500 {
+  color: #475569 !important;
+}
+
+.light div[class*="font-mono"][class*="bg-\[\#0B1220\]"] .text-blue-400 {
+  color: #2563EB !important;
+}
+
+/* Code & Pre Blocks */
+.light pre,
+.light pre.bg-\[\#0B1220\],
+.light [class*="bg-\[\#0B1220\]"] pre {
+  background-color: #F1F5F9 !important;
+  color: #1E293B !important;
+  border-color: #E2E8F0 !important;
+}
+
+/* Reader HTML Preview (Prose) in Light Mode */
+.light .prose-invert,
+.light .prose-invert p,
+.light .prose-invert li,
+.light .prose-invert span {
+  color: #334155 !important;
+}
+
+.light .prose-invert h1,
+.light .prose-invert h2,
+.light .prose-invert h3,
+.light .prose-invert h4,
+.light .prose-invert h5,
+.light .prose-invert h6,
+.light .prose-invert strong,
+.light .prose-invert b {
+  color: #0F172A !important;
+}
+
+.light .prose-invert a {
+  color: #2563EB !important;
+}
+
+.light .prose-invert code {
+  color: #0F172A !important;
+  background-color: #F1F5F9 !important;
+}
+
+/* Modal Backdrop normalization in Light Mode */
+.light .fixed.inset-0.bg-black\/75 {
+  background-color: rgba(15, 23, 42, 0.5) !important;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263449;
+  border-radius: 9999px;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B82F6;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Smooth Focus Ring & Selection */
+*:focus-visible {
+  outline: 2px solid #3B82F6;
+  outline-offset: 2px;
+}
+
+.light *:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+.light ::selection {
+  background-color: rgba(37, 99, 235, 0.2) !important;
+  color: #1E3A8A !important;
+}
